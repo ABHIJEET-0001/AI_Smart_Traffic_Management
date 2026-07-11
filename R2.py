@@ -46,9 +46,9 @@ user_res = args.resolution
 record = args.record
 
 # Check if model file exists and is valid
-if (not os.path.exists(model_path)):
-    print('ERROR: Model path is invalid or model was not found. Make sure the model filename was entered correctly.')
-    sys.exit(0)
+# if (not os.path.exists(model_path)):
+#     print('ERROR: Model path is invalid or model was not found. Make sure the model filename was entered correctly.')
+#     sys.exit(0)
 
 # Load the model into memory and get labemap
 model = YOLO(model_path, task='detect')
@@ -276,7 +276,7 @@ while True:
     #############################
 
     ############## json file to store helmet data with vehicle track id #############
-    FILE_PATH = r"/home/pi/Desktop/stcnss/Smart-Traffic-Control-and-Surveillance-System/local_data/helmet_data.json"
+    FILE_PATH = r"local_data/helmet_data.json"
     # Load existing dictionary (if available)
     def load_dict():
         try:
@@ -293,7 +293,7 @@ while True:
     helmet_dict=load_dict()
 
     #################### json file to store speed data #############################
-    FILE_PATH2= r"/home/pi/Desktop/stcnss/Smart-Traffic-Control-and-Surveillance-System/local_data/speed_data.json"
+    FILE_PATH2= r"local_data/speed_data.json"
     def load_dict2():
         try:
             with open(FILE_PATH2, "r") as file2:
@@ -306,7 +306,7 @@ while True:
     speed_dict=load_dict2()
 
     ################# UPDATE TRAFFIC VOLUME TO JSON ####################
-    FILE_PATH3 = r"/home/pi/Desktop/stcnss/Smart-Traffic-Control-and-Surveillance-System/demo/traffic.json"
+    FILE_PATH3 = r"traffic.json"
     TEMP_PATH3 = FILE_PATH3 + ".tmp"
     LOCK_PATH3 = FILE_PATH3 + ".lock"  # Lock file will have the same name as the original file with ".lock" extension
 
