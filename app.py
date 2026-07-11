@@ -81,7 +81,7 @@ def get_video_stream():
             conf = detections[i].conf.item()
             
             if conf > 0.5:
-                color = bbox_colors[classidx % 10]
+                color = bbox_colors[classidx % len(bbox_colors)]
                 cv2.rectangle(frame, (xmin,ymin), (xmax,ymax), color, 1)
                 
                 label = f'ID: {track_id}, {classname}: {int(conf*100)}%'
