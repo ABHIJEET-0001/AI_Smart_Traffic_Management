@@ -785,3 +785,240 @@ body {
 
 .w-100 { width: 100%; }
 .mt-4 { margin-top: auto; }
+
+/* ════════════ EMERGENCY PREEMPTION BANNER ════════════ */
+.emergency-banner {
+    background: linear-gradient(90deg, #ef4444, #b91c1c);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    animation: flashBorder 2s infinite alternate;
+}
+
+.banner-text {
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.938rem;
+    letter-spacing: -0.01em;
+}
+
+.pulse-icon {
+    font-size: 1.25rem;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes flashBorder {
+    from { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 15px rgba(239, 68, 68, 0.2); }
+    to { border-color: rgba(255, 255, 255, 0.6); box-shadow: 0 0 25px rgba(239, 68, 68, 0.5); }
+}
+
+/* ════════════ SMART TRAFFIC LIGHTS WIDGET ════════════ */
+.signal-card {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+}
+
+.signals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem;
+}
+
+.signal-lane {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition-fast);
+}
+
+.signal-lane.active-lane {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.lane-name {
+    font-size: 0.813rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.traffic-light {
+    width: 44px;
+    background: #111;
+    border: 2px solid #222;
+    border-radius: 22px;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.light {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #222;
+    opacity: 0.25;
+    transition: all 0.2s ease;
+}
+
+.light.red.active {
+    background: #ff3b30;
+    opacity: 1;
+    box-shadow: 0 0 15px #ff3b30;
+}
+
+.light.yellow.active {
+    background: #ffcc00;
+    opacity: 1;
+    box-shadow: 0 0 15px #ffcc00;
+}
+
+.light.green.active {
+    background: #4cd964;
+    opacity: 1;
+    box-shadow: 0 0 15px #4cd964;
+}
+
+.lane-timer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.lane-vol {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ════════════ EMERGENCY SIMULATION PANEL ════════════ */
+.emergency-card {
+    grid-column: 1 / span 2;
+    grid-row: auto;
+}
+
+.emergency-controls {
+    padding: 1.5rem;
+}
+
+.panel-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+}
+
+.dispatch-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.btn-dispatch {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 12px;
+    justify-content: center;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+}
+
+.btn-dispatch:hover {
+    background: var(--status-red-glow);
+    border-color: var(--status-red);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.2);
+}
+
+/* ════════════ CHALLANS BADGES & ACTIONS ════════════ */
+.challan-badge {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+.challan-badge.unpaid {
+    background: rgba(239, 68, 68, 0.08);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.challan-badge.paid {
+    background: rgba(16, 185, 129, 0.08);
+    color: #a7f3d0;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.btn-table-action {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-fast);
+}
+
+.btn-pay {
+    background: var(--status-green);
+    color: #ffffff;
+}
+
+.btn-pay:hover {
+    background: #059669;
+}
+
+.btn-receipt {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.btn-receipt:hover {
+    background: var(--bg-surface-hover);
+}
+
+/* ════════════ CAMERA SELECTOR WIDGET ════════════ */
+.camera-selector-wrapper {
+    margin-left: auto;
+    margin-right: 1.50rem;
+}
+
+.camera-select {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.813rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.camera-select:hover {
+    border-color: var(--border-hover);
+}
+
+.camera-select option {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+}
