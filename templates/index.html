@@ -50,6 +50,10 @@
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                         Violation Gallery
                     </li>
+                    <li data-tab="challans">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        Challan Records
+                    </li>
                 </ul>
             </div>
 
@@ -78,6 +82,12 @@
 
         <!-- Main Content Area -->
         <main class="main-content">
+            
+            <!-- Emergency Alert Banner -->
+            <div id="emergency-banner" class="emergency-banner" style="display: none;">
+                <span class="pulse-icon">🚨</span>
+                <span class="banner-text">EMERGENCY PREEMPTION ACTIVE: Road <span id="emergency-road-display">R2</span> Priority Green Routing Engaged!</span>
+            </div>
             
             <!-- ════════════ DASHBOARD TAB ════════════ -->
             <div class="tab-content active" id="tab-dashboard">
@@ -128,11 +138,19 @@
                     <!-- Video Feed -->
                     <div class="bento-card video-feed-card">
                         <div class="card-header">
-                            <h3>Camera 01 Feed</h3>
+                            <h3 id="camera-feed-title">Camera 02 Feed (R2 - South)</h3>
+                            <div class="camera-selector-wrapper">
+                                <select id="camera-select" class="camera-select" onchange="switchCamera(this.value)">
+                                    <option value="R1">Camera 01 (R1 - North)</option>
+                                    <option value="R2" selected>Camera 02 (R2 - South - Active)</option>
+                                    <option value="R3">Camera 03 (R3 - East)</option>
+                                    <option value="R4">Camera 04 (R4 - West)</option>
+                                </select>
+                            </div>
                             <span class="badge">HQ Stream</span>
                         </div>
                         <div class="video-wrapper">
-                            <img src="{{ url_for('video_feed') }}" alt="Live Feed" class="live-video">
+                            <img src="{{ url_for('video_feed', camera_id='R2') }}" alt="Live Feed" class="live-video">
                             <!-- Overlay UI on video -->
                             <div class="video-overlay-top-left">
                                 <div class="overlay-pill">REC</div>
@@ -160,6 +178,72 @@
                             <div class="bd-item"><span class="bd-label">Bikes</span><span class="bd-val" id="bd-bike">0</span></div>
                             <div class="bd-item"><span class="bd-label">Buses</span><span class="bd-val" id="bd-bus">0</span></div>
                             <div class="bd-item"><span class="bd-label">Trucks</span><span class="bd-val" id="bd-truck">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Adaptive Traffic Signals Widget -->
+                    <div class="bento-card signal-card">
+                        <div class="card-header">
+                            <h3>Smart Traffic Signals (Adaptive)</h3>
+                            <span class="badge" id="signal-badge">Normal Loop</span>
+                        </div>
+                        <div class="signals-grid">
+                            <div class="signal-lane" id="lane-R1">
+                                <span class="lane-name">R1 - North</span>
+                                <div class="traffic-light">
+                                    <div class="light red" id="light-R1-red"></div>
+                                    <div class="light yellow" id="light-R1-yellow"></div>
+                                    <div class="light green" id="light-R1-green"></div>
+                                </div>
+                                <span class="lane-timer" id="timer-R1">-</span>
+                                <span class="lane-vol" id="vol-R1">Vol: 4</span>
+                            </div>
+                            <div class="signal-lane" id="lane-R2">
+                                <span class="lane-name">R2 - South (Camera)</span>
+                                <div class="traffic-light">
+                                    <div class="light red" id="light-R2-red"></div>
+                                    <div class="light yellow" id="light-R2-yellow"></div>
+                                    <div class="light green" id="light-R2-green"></div>
+                                </div>
+                                <span class="lane-timer" id="timer-R2">-</span>
+                                <span class="lane-vol" id="vol-R2">Vol: 2</span>
+                            </div>
+                            <div class="signal-lane" id="lane-R3">
+                                <span class="lane-name">R3 - East</span>
+                                <div class="traffic-light">
+                                    <div class="light red" id="light-R3-red"></div>
+                                    <div class="light yellow" id="light-R3-yellow"></div>
+                                    <div class="light green" id="light-R3-green"></div>
+                                </div>
+                                <span class="lane-timer" id="timer-R3">-</span>
+                                <span class="lane-vol" id="vol-R3">Vol: 3</span>
+                            </div>
+                            <div class="signal-lane" id="lane-R4">
+                                <span class="lane-name">R4 - West</span>
+                                <div class="traffic-light">
+                                    <div class="light red" id="light-R4-red"></div>
+                                    <div class="light yellow" id="light-R4-yellow"></div>
+                                    <div class="light green" id="light-R4-green"></div>
+                                </div>
+                                <span class="lane-timer" id="timer-R4">-</span>
+                                <span class="lane-vol" id="vol-R4">Vol: 5</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Simulation dispatch Panel -->
+                    <div class="bento-card emergency-card">
+                        <div class="card-header">
+                            <h3>Emergency Dispatch Simulator</h3>
+                        </div>
+                        <div class="emergency-controls">
+                            <p class="panel-desc">Simulate an emergency dispatch (Ambulance/Fire Truck) to instantly trigger priority green light preemption routing on that lane.</p>
+                            <div class="dispatch-buttons">
+                                <button class="btn btn-dispatch" onclick="triggerEmergency('R1')">🚒 Dispatch R1</button>
+                                <button class="btn btn-dispatch" onclick="triggerEmergency('R2')">🚑 Dispatch R2</button>
+                                <button class="btn btn-dispatch" onclick="triggerEmergency('R3')">🚒 Dispatch R3</button>
+                                <button class="btn btn-dispatch" onclick="triggerEmergency('R4')">🚑 Dispatch R4</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -206,6 +290,37 @@
                     <!-- Populated by JS -->
                 </div>
             </div>
+
+            <!-- ════════════ CHALLANS TAB ════════════ -->
+            <div class="tab-content" id="tab-challans">
+                <header class="page-header">
+                    <div>
+                        <h2>Challan & Ticket Management Portal</h2>
+                        <p class="subtitle">Detailed administrative registry of traffic violations, fine collection, and license plate evidence.</p>
+                    </div>
+                </header>
+
+                <div class="table-card">
+                    <table class="saas-table">
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Vehicle ID / Type</th>
+                                <th>License Plate</th>
+                                <th>Recorded Speed</th>
+                                <th>Helmet status</th>
+                                <th>Timestamp</th>
+                                <th>Fine Amount</th>
+                                <th>Payment Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="challan-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </main>
     </div>
 
@@ -228,6 +343,10 @@
                     <div class="detail-row">
                         <span class="detail-label">Tracking ID</span>
                         <span class="detail-val" id="modal-id">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">License Plate</span>
+                        <span class="detail-val" id="modal-plate">-</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Calculated Speed</span>
